@@ -2,9 +2,9 @@
 name = "iced_plus_layouts"
 description = "Layout primitives for iced-plus: HStack, VStack, Split, AppShell"
 categories = ["gui", "graphics"]
-documentation = "https://docs.neullabs.com/iced-plus"
+documentation = "https://docs.rs/iced-plus"
 edition.workspace = true
-homepage = "https://docs.neullabs.com/iced-plus"
+homepage = "https://docs.rs/iced-plus"
 keywords = ["iced", "layout", "ui", "gui", "widgets"]
 license.workspace = true
 readme = "../../README.md"

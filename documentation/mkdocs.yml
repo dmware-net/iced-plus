@@ -1,10 +1,10 @@
 site_name: iced-plus
-site_url: https://docs.neullabs.com/iced-plus
+site_url: https://docs.rs/iced-plus
 site_description: An opinionated companion toolkit for building desktop apps with iced
 site_author: Neul Labs
 
-repo_name: neul-labs/iced-plus
-repo_url: https://github.com/neul-labs/iced-plus
+repo_name: dmware-net/iced-plus
+repo_url: https://github.com/dmware-net/iced-plus
 
 theme:
   name: material
@@ -81,6 +81,6 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/neul-labs/iced-plus
+      link: https://github.com/dmware-net/iced-plus
 
 copyright: Copyright &copy; 2024 Neul Labs

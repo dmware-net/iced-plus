@@ -115,7 +115,7 @@ The kitchen sink demo lives in [`examples/kitchen_sink`](examples/kitchen_sink/)
 
 ## Documentation
 
-- [User Guide](https://docs.neullabs.com/iced-plus) (source in [`documentation/`](documentation/))
+- [User Guide](https://docs.rs/iced-plus) (source in [`documentation/`](documentation/))
 - [API Reference](https://docs.rs/iced_plus)
 - Design notes: [overview](docs/overview.md), [design system](docs/design-system.md), [components](docs/components.md), [layouts](docs/layouts.md), [platform](docs/platform.md)
 - [Examples](examples/)
