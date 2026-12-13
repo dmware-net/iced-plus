@@ -175,7 +175,7 @@ VideoRecorder::new(&self.recorder)
 
 ## Example: Kitchen Sink
 
-The [kitchen sink example](https://github.com/neul-labs/iced-plus/tree/main/examples/kitchen_sink) includes working implementations:
+The [kitchen sink example](https://github.com/dmware-net/iced-plus/tree/main/examples/kitchen_sink) includes working implementations:
 
 - `audio_backend.rs` - Rodio integration for audio playback
 - `webcam_backend.rs` - Nokhwa integration for camera capture
