@@ -2,9 +2,9 @@
 name = "iced_plus"
 description = "An opinionated companion toolkit for building desktop apps with iced"
 categories = ["gui", "graphics", "rendering"]
-documentation = "https://docs.neullabs.com/iced-plus"
+documentation = "https://docs.rs/iced-plus"
 edition.workspace = true
-homepage = "https://docs.neullabs.com/iced-plus"
+homepage = "https://docs.rs/iced-plus"
 keywords = ["iced", "gui", "desktop", "ui", "widgets"]
 license.workspace = true
 readme = "../../README.md"
