@@ -13,7 +13,7 @@ Thank you for your interest in contributing to iced-plus! This document provides
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/neul-labs/iced-plus.git
+   git clone https://github.com/dmware-net/iced-plus.git
    cd iced-plus
    ```
 
