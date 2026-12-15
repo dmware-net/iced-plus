@@ -69,6 +69,10 @@ iced_plus_platform = "0.1"    # Desktop platform APIs
 
 > **Note**: Audio and video playback is not built-in. The library provides UI controls and state management, but actual media playback must be integrated manually using libraries like [rodio](https://crates.io/crates/rodio) for audio. See the [kitchen sink example](examples/kitchen_sink/) for reference implementations.
 
+### Licences of optional features
+
+The published crates and their default features stay inside the permissive allow-list in [`deny.toml`](deny.toml). The optional backends in the kitchen-sink example are the exception: `audio` pulls [symphonia](https://crates.io/crates/symphonia) (MPL-2.0), `webview` pulls `wry` and therefore `kuchikiki`/`cssparser`/`selectors` (MPL-2.0), and `webcam` pulls `nokhwa` and therefore `mozjpeg` (IJG). MPL-2.0 is file-level copyleft, so it only affects changes to those crates themselves; the IJG licence is attribution-only. Nothing in the tree is GPL or LGPL in effect.
+
 ## Build from source
 
 Prerequisites: Rust 1.75 or later. On Linux, install the Wayland/xkbcommon development headers (as CI does):

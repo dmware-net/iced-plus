@@ -1,0 +1,70 @@
+# cargo-deny (https://embarkstudios.github.io/cargo-deny/): run by CI's `deny` job and by
+#   cargo deny check
+# Fails on: a licence outside the allow-list, a RustSec advisory (vulnerability, unsound,
+# unmaintained workspace crate or yanked crate), a wildcard dependency, or a crate from an
+# unknown registry or git repo.
+
+[graph]
+# iced-plus ships desktop apps on all three platforms, so check every target we support
+# rather than only the CI host: the Windows/Cocoa-only crates are linked by real users.
+targets = [
+    { triple = "x86_64-unknown-linux-gnu" },
+    { triple = "aarch64-unknown-linux-gnu" },
+    { triple = "x86_64-apple-darwin" },
+    { triple = "aarch64-apple-darwin" },
+    { triple = "x86_64-pc-windows-msvc" },
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+# `workspace` reports unmaintained crates we control, not the ones iced's own dependency
+# tree drags in (ttf-parser, zbus, paste, proc-macro-error today). Vulnerabilities and
+# unsoundness still fail the build wherever they appear. Switch to "all" once iced ships a
+# tree without them; there is nothing iced-plus can do about them short of pinning.
+unmaintained = "workspace"
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+# Every licence in the dependency graph today (cargo deny list), all permissive.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "MIT-0",
+    "Unicode-3.0",
+    "Unlicense",
+    "CC0-1.0",
+    # Weak, file-level copyleft, reached only through optional example backends: symphonia
+    # via rodio (`audio`) and kuchikiki/cssparser/selectors via wry (`webview`). MPL-2.0
+    # does not reach our own files; see README "Licences of optional features".
+    "MPL-2.0",
+    # mozjpeg and mozjpeg-sys, reached through nokhwa (`webcam`). IJG is attribution-only,
+    # and mozjpeg-sys is "IJG AND Zlib AND BSD-3-Clause", so all three are needed.
+    "IJG",
+]
+
+[licenses.private]
+# Workspace crates and the example aren't published.
+ignore = true
+
+[bans]
+# We don't control our consumers' lockfiles, and iced's tree already carries duplicate
+# windows-sys / core-foundation / image versions per target. Warn so a new one is visible.
+multiple-versions = "warn"
+# A published library must not depend on `*`; workspace path deps are exempt.
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
