@@ -145,6 +145,7 @@ Thumbs.db
 # Rust
 target/
 **/*.rs.bk
+Cargo.lock
 
 # Logs
 *.log
