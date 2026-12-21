@@ -104,6 +104,14 @@ cargo test -p iced_plus_components test_name
 - Include screenshots for UI changes
 - Keep PRs focused - one feature/fix per PR
 
+## Releasing
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading
+   and bump the workspace version in `Cargo.toml`.
+2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow creates the GitHub Release from that changelog section, and fails if the
+   section is missing. Publishing to crates.io is still done by hand.
+
 ## Project Structure
 
 ```
